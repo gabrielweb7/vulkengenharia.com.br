@@ -297,7 +297,7 @@ function openModal(serviceId) {
     const modalTitle = document.getElementById('modal-title');
     const modalDescription = document.getElementById('modal-description');
     
-    if (modalIcon) modalIcon.textContent = service.icon;
+    if (modalIcon) modalIcon.innerHTML = service.icon;
     if (modalTitle) modalTitle.textContent = service.title;
     if (modalDescription) {
         // Using innerHTML here is safe because service.description comes from our own servicesData
