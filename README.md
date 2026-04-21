@@ -87,12 +87,45 @@ open index.html
 
 ## Deploy
 
-Upload via FTP/SFTP para o servidor Hostgator:
-
+### Opção 1: FTP/SFTP Manual
 ```bash
 # Via SCP
 scp -r . user@vulkengenharia.com.br:/public_html/
 ```
+
+### Opção 2: Deploy Automatizado (update.php)
+
+**Requisito:** Configurar SSH no Hostgator
+
+**Passo 1 - Hostgator (Terminal):**
+```bash
+# Acesse o terminal do Hostgator via cPanel ou SSH
+# Gere a chave SSH:
+ssh-keygen -t ed25519 -C "deploy@vulk" -f ~/.ssh/id_ed25519
+
+# Veja a chave pública:
+cat ~/.ssh/id_ed25519.pub
+# Copie o conteúdo (começa com ssh-ed25519...)
+```
+
+**Passo 2 - GitHub:**
+1. Vá em: `github.com/gabrielweb7/vulkengenharia.com.br` → **Settings**
+2. Clique em **Deploy keys** (ou **SSH and GPG keys**)
+3. **Add deploy key**
+4. Cole a chave pública do Hostgator
+5. ✅ Marque **Allow write access** (opcional, mas recomendado)
+
+**Passo 3 - Teste:**
+```bash
+# No Hostgador, teste a conexão:
+ssh -T git@github.com
+# Deve retornar: "Hi gabrielweb7! You've successfully authenticated..."
+```
+
+**Passo 4 - Update:**
+1. Suba o `update.php` para o Hostgator
+2. Acesse: `https://vulkengenharia.com.br/update.php`
+3. Pronto! O site será atualizado do GitHub automaticamente
 
 ---
 
