@@ -131,6 +131,18 @@ if ($is_git) {
         echo "✓ Repositório configurado\n";
     }
     
+    // Criar arquivo de versão
+    $version_output = [];
+    exec('cd ' . escapeshellarg($target_dir) . ' && git log -1 --format="%h %s" 2>&1', $version_output);
+    if (!empty($version_output) && !empty($version_output[0])) {
+        $version = $version_output[0];
+        file_put_contents($target_dir . '/version.json', json_encode([
+            'commit' => $version,
+            'date' => date('Y-m-d H:i:s')
+        ]));
+        echo "✓ Versão: $version\n";
+    }
+    
     // Limpar temp
     exec('rm -rf ' . escapeshellarg($temp_dir));
     

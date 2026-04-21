@@ -506,10 +506,19 @@ document.addEventListener('DOMContentLoaded', () => {
     updateScrollProgress();
     toggleFloatingElements();
     
-    // Update version in footer (if .git exists, it will be updated by PHP/server)
+    // Update version in footer from version.json
     const versionEl = document.getElementById('footer-version');
     if (versionEl) {
-        versionEl.textContent = 'v2.1';
+        fetch('version.json')
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.commit) {
+                    versionEl.textContent = data.commit;
+                }
+            })
+            .catch(() => {
+                versionEl.textContent = 'v2.1';
+            });
     }
 });
 
