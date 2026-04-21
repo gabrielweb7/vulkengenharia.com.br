@@ -88,7 +88,7 @@
 // Dados dos serviços
 const servicesData = {
     'nr13': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" fill="currentColor"><path d="M0 64C0 28.65 28.65 0 64 0H229.5C242.5 0 255 5.156 264.5 14.51L365.5 115.5C374.8 125 380 137.5 380 150.5V448C380 483.3 351.3 512 316 512H64C28.65 512 0 483.3 0 448V64zM224 80V160H304C304 128 272 96 224 80zM336 448V192H208C190.3 192 176 177.7 176 160V32H64C55.16 32 48 39.16 48 48V448C48 456.8 55.16 464 64 464H320C328.8 464 336 456.8 336 448z"/></svg>',
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M416 0C369.5 0 328.7 23.4 300.6 58.6L234.6 140.6C227.4 149.4 224 160.5 224 171.9V192H192V171.9C192 160.5 188.6 149.4 181.4 140.6L115.4 58.6C87.27 23.4 46.53 0 0 0V64C28.65 64 53.81 79.38 67.19 96.4L133.2 178.4C140.4 187.2 144 198.3 144 209.7V448C144 483.3 172.7 512 208 512H304C339.3 512 368 483.3 368 448V209.7C368 198.3 371.6 187.2 378.8 178.4L444.8 96.4C458.2 79.38 483.4 64 512 64V0H416zM208 448C199.2 448 192 440.8 192 432V352H320V432C320 440.8 312.8 448 304 448H208z"/></svg>',
         title: 'Laudo Técnico NR-13',
         description: `
             <p><strong>Inspeção e emissão de laudos obrigatórios para caldeiras, vasos de pressão e tubulações, garantindo segurança, conformidade legal e prevenção de acidentes.</strong></p>
@@ -108,7 +108,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para Laudo Técnico NR-13'
     },
     'nr12': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" fill="currentColor"><path d="M425.7 256c-16.9 0-33.1 3.1-48.1 8.8l-68.6-136.8C319.8 110.8 328 95.8 328 80c0-44.2-35.8-80-80-80s-80 35.8-80 80c0 15.8 8.2 30.8 11 48.1l-68.6 136.8C95.4 259.1 79.2 256 62.3 256C27.9 256 0 283.9 0 318.3S27.9 380.6 62.3 380.6c34.4 0 62.3-27.9 62.3-62.3 0-15.8-8.2-30.8-11-48.1l68.6-136.8c15 5.7 31.2 8.8 48.1 8.8s33.1-3.1 48.1-8.8l68.6 136.8c-2.8 17.3-11 32.3-11 48.1 0 34.4 27.9 62.3 62.3 62.3s62.3-27.9 62.3-62.3-27.9-62.3-62.3-62.3zM248 48c17.7 0 32 14.3 32 32s-14.3 32-32 32-32-14.3-32-32 14.3-32 32-32zM62.3 332.6c-7.9 0-14.3-6.4-14.3-14.3s6.4-14.3 14.3-14.3 14.3 6.4 14.3 14.3-6.4 14.3-14.3 14.3zm363.4 0c-7.9 0-14.3-6.4-14.3-14.3s6.4-14.3 14.3-14.3 14.3 6.4 14.3 14.3-6.4 14.3-14.3 14.3z"/></svg>',
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M96 192C96 156.7 124.7 128 160 128H352C387.3 128 416 156.7 416 192V416C416 451.3 387.3 480 352 480H160C124.7 480 96 451.3 96 416V192zM128 192V416C128 433.7 142.3 448 160 448H352C369.7 448 384 433.7 384 416V192C384 174.3 369.7 160 352 160H160C142.3 160 128 174.3 128 192zM64 96C28.65 96 0 124.7 0 160V416C0 451.3 28.65 480 64 480H96V416H64V160H96V96H64zM448 96H416V160H448V416H416V480H448C483.3 480 512 451.3 512 416V160C512 124.7 483.3 96 448 96zM192 64H320V32H192V64zM176 0C167.2 0 160 7.164 160 16V64C160 81.67 174.3 96 192 96H320C337.7 96 352 81.67 352 64V16C352 7.164 344.8 0 336 0H176z"/></svg>',
         title: 'Laudo Técnico NR-12',
         description: `
             <p><strong>Avaliação da conformidade de máquinas e equipamentos com a Norma Regulamentadora 12, identificando riscos e propondo adequações para garantir a segurança do trabalhador.</strong></p>
@@ -128,7 +128,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para Laudo Técnico NR-12'
     },
     'linha-vida': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M208 256C208 228.4 230.4 206 258 206H298C325.6 206 348 228.4 348 256V416H208V256zM384 256C384 228.4 406.4 206 434 206H474C501.6 206 524 228.4 524 256V416H384V256zM32 256C32 228.4 54.4 206 82 206H122C149.6 206 172 228.4 172 256V416H32V256zM256 32C282.1 32 304 53.9 304 80V112H208V80C208 53.9 229.9 32 256 32zM288 128H224V160H288V128zM256 0C209.5 0 172 37.5 172 84V160H160V84C160 37.5 197.5 0 244 0H268C314.5 0 352 37.5 352 84V160H340V84C340 37.5 302.5 0 256 0H256z"/></svg>',
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" fill="currentColor"><path d="M320 32C284.7 32 256 60.65 256 96V160H224V96C224 60.65 195.3 32 160 32C124.7 32 96 60.65 96 96V416C96 451.3 124.7 480 160 480C195.3 480 224 451.3 224 416V192H256V416C256 451.3 284.7 480 320 480C355.3 480 384 451.3 384 416V96C384 60.65 355.3 32 320 32zM160 64C177.7 64 192 78.33 192 96V416C192 433.7 177.7 448 160 448C142.3 448 128 433.7 128 416V96C128 78.33 142.3 64 160 64zM320 64C337.7 64 352 78.33 352 96V416C352 433.7 337.7 448 320 448C302.3 448 288 433.7 288 416V96C288 78.33 302.3 64 320 64zM480 192C453.5 192 432 213.5 432 240V416C432 451.3 460.7 480 496 480C531.3 480 560 451.3 560 416V240C560 213.5 538.5 192 512 192H480zM480 224H512C529.7 224 544 238.3 544 256V416C544 433.7 529.7 448 512 448C494.3 448 480 433.7 480 416V224zM64 192C37.49 192 16 213.5 16 240V416C16 451.3 44.65 480 80 480C115.3 480 144 451.3 144 416V240C144 213.5 122.5 192 96 192H64zM64 224H96C113.7 224 128 238.3 128 256V416C128 433.7 113.7 448 96 448C78.33 448 64 433.7 64 416V224z"/></svg>',
         title: 'Projetos de Linha de Vida (NR-35)',
         description: `
             <p><strong>Desenvolvimento e instalação de sistemas de ancoragem e proteção contra quedas para trabalhos em altura, conforme NR-35.</strong></p>
@@ -169,7 +169,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para PMOC - Plano de Manutenção, Operação e Controle'
     },
     'ppci': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M440 112h-8V80c0-44.2-35.8-80-80-80h-16c-44.2 0-80 35.8-80 80v32h-8c-26.5 0-48 21.5-48 48v288c0 26.5 21.5 48 48 48h192c26.5 0 48-21.5 48-48V160c0-26.5-21.5-48-48-48zm-144-32c0-17.7 14.3-32 32-32h16c17.7 0 32 14.3 32 32v32H296V80zm128 368H256V176h168v272zm-208 0H48V176h168v272zm24-128c0 13.3-10.7 24-24 24s-24-10.7-24-24 10.7-24 24-24 24 10.7 24 24zm48 0c0 13.3-10.7 24-24 24s-24-10.7-24-24 10.7-24 24-24 24 10.7 24 24zm-48 64c0 13.3-10.7 24-24 24s-24-10.7-24-24 10.7-24 24-24 24 10.7 24 24zm48 0c0 13.3-10.7 24-24 24s-24-10.7-24-24 10.7-24 24-24 24 10.7 24 24z"/></svg>',
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M192 32C156.7 32 128 60.65 128 96V416C128 451.3 156.7 480 192 480C227.3 480 256 451.3 256 416V96C256 60.65 227.3 32 192 32zM192 64C209.7 64 224 78.33 224 96V416C224 433.7 209.7 448 192 448C174.3 448 160 433.7 160 416V96C160 78.33 174.3 64 192 64zM320 32C284.7 32 256 60.65 256 96V416C256 451.3 284.7 480 320 480C355.3 480 384 451.3 384 416V96C384 60.65 355.3 32 320 32zM320 64C337.7 64 352 78.33 352 96V416C352 433.7 337.7 448 320 448C302.3 448 288 433.7 288 416V96C288 78.33 302.3 64 320 64zM256 128C238.3 128 224 142.3 224 160V352C224 369.7 238.3 384 256 384C273.7 384 288 369.7 288 352V160C288 142.3 273.7 128 256 128zM128 192C110.3 192 96 206.3 96 224V288C96 305.7 110.3 320 128 320C145.7 320 160 305.7 160 288V224C160 206.3 145.7 192 128 192zM384 192C366.3 192 352 206.3 352 224V288C352 305.7 366.3 320 384 320C401.7 320 416 305.7 416 288V224C416 206.3 401.7 192 384 192z"/></svg>',
         title: 'PPCI – Plano de Prevenção e Proteção Contra Incêndio',
         description: `
             <p><strong>Projeto técnico de combate a incêndio com todos os sistemas de segurança exigidos pelo Corpo de Bombeiros.</strong></p>
@@ -191,7 +191,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para PPCI - Plano de Prevenção e Proteção Contra Incêndio'
     },
     'manometros': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zM256 448c-106 0-192-86-192-192S150 64 256 64s192 86 192 192-86 192-192 192zM256 128c-70.7 0-128 57.3-128 128s57.3 128 128 128 128-57.3 128-128-57.3-128-128-128zm-16 240V272H128c-17.7 0-32-14.3-32-32s14.3-32 32-32h112c17.7 0 32 14.3 32 32v128c0 17.7-14.3 32-32 32s-32-14.3-32-32z"/></svg>',
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zM256 448c-106 0-192-86-192-192S150 64 256 64s192 86 192 192-86 192-192 192zM256 96C167.6 96 96 167.6 96 256s71.63 160 160 160 160-71.63 160-160S344.4 96 256 96zM256 368c-61.86 0-112-50.14-112-112s50.14-112 112-112 112 50.14 112 112-50.14 112-112 112zM256 208c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48-21.49-48-48-48z"/></svg>',
         title: 'Calibração de Manômetros',
         description: `
             <p><strong>Verificação e ajuste de instrumentos de medição de pressão, comparando com padrões de referência, garantindo precisão e segurança nos processos industriais.</strong></p>
@@ -211,7 +211,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para Calibração de Manômetros'
     },
     'psv': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M288 128c0-17.7-14.3-32-32-32s-32 14.3-32 32V256H160V128c0-53 43-96 96-96s96 43 96 96V256H288V128zM0 288c0-17.7 14.3-32 32-32H64c17.7 0 32 14.3 32 32V448c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V288zM480 288c0-17.7-14.3-32-32-32H416c-17.7 0-32 14.3-32 32V448c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V288zM256 320c-17.7 0-32 14.3-32 32v96c0 17.7 14.3 32 32 32s32-14.3 32-32v-96c0-17.7-14.3-32-32-32z"/></svg>',
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M192 32C156.7 32 128 60.65 128 96V192H64C28.65 192 0 220.7 0 256V416C0 451.3 28.65 480 64 480H192C227.3 480 256 451.3 256 416V256C256 220.7 227.3 192 192 192V96C192 60.65 163.3 32 128 32H192zM192 64C209.7 64 224 78.33 224 96V192H160V96C160 78.33 174.3 64 192 64zM320 32C284.7 32 256 60.65 256 96V192H448C483.3 192 512 220.7 512 256V416C512 451.3 483.3 480 448 480H320C284.7 480 256 451.3 256 416V256C256 220.7 284.7 192 320 192V96C320 60.65 291.3 32 256 32H320zM320 64C337.7 64 352 78.33 352 96V192H288V96C288 78.33 302.3 64 320 64zM192 224H320V416H192V224z"/></svg>',
         title: 'Calibração de Válvulas de Segurança (PSV)',
         description: `
             <p><strong>Teste e ajuste de válvulas de segurança para assegurar abertura na pressão correta e estanqueidade, conforme NR-13.</strong></p>
