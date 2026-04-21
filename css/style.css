@@ -633,33 +633,35 @@ button {
 }
 
 .service__icon {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 25px auto;
+    width: auto;
+    height: auto;
+    margin: 0 auto 30px auto;
     color: var(--color-primary);
-    background: rgba(255, 140, 66, 0.05);
-    border-radius: 16px;
+    background: none;
+    border-radius: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    border: 1px solid rgba(255, 140, 66, 0.1);
+    border: none;
     position: relative;
     z-index: 10;
 }
 
 .service__icon svg {
-    width: 32px;
-    height: 32px;
-    stroke-width: 1.5px;
+    width: 72px;
+    height: 72px;
+    filter: drop-shadow(0 0 8px rgba(255, 140, 66, 0.15));
+    transition: all 0.3s ease;
 }
 
 .service__card:hover .service__icon {
-    color: var(--color-white);
-    background: var(--color-primary);
-    transform: scale(1.1) rotate(5deg);
-    box-shadow: 0 10px 25px rgba(255, 140, 66, 0.4);
-    border-color: var(--color-primary);
+    color: var(--color-primary);
+    transform: scale(1.1) translateY(-5px);
+}
+
+.service__card:hover .service__icon svg {
+    filter: drop-shadow(0 0 12px rgba(255, 140, 66, 0.4));
 }
 
 .service__title {
