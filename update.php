@@ -1,53 +1,30 @@
 <?php
 /**
- * Vulk Engenharia - Update via GitHub Token
+ * Vulk Engenharia - Update via SSH
  * 
  * Acesse: https://vulkengenharia.com.br/update.php
  * 
- * CONFIGURAÇÃO:
- * 1. Gere um token em: github.com > Settings > Developer settings > Personal access tokens > Tokens (classic)
- * 2. Clique "Generate new token (classic)"
- * 3. Marque apenas "repo" (acesso completo aos repositórios privados)
- * 4. Cole o token abaixo (substitua GITHUB_TOKEN_AQUI)
+ * REQUER: SSH configurado no Hostgator com chave adicionada no GitHub Deploy keys
  */
 
 header('Content-Type: text/plain');
 
-echo "=== VULK ENGENHARIA - UPDATE ===\n\n";
-
-// 🔑 COLE SEU TOKEN AQUI (substitua GITHUB_TOKEN_AQUI pelo token real)
-$github_token = 'GITHUB_TOKEN_AQUI';
-
-// Verificar se token foi configurado
-if ($github_token === 'GITHUB_TOKEN_AQUI' || empty($github_token)) {
-    echo "⚠ TOKEN NÃO CONFIGURADO!\n\n";
-    echo "Como configurar:\n";
-    echo "1. Vá em: github.com > Settings > Developer settings\n";
-    echo "2. Personal access tokens > Tokens (classic)\n";
-    echo "3. Generate new token > Marque 'repo'\n";
-    echo "4. Copie o token e cole no update.php na linha 15\n";
-    echo "5. Suba o arquivo atualizado para o Hostgator\n";
-    exit;
-}
+echo "=== VULK ENGENHARIA - UPDATE (SSH) ===\n\n";
 
 // Configurações
-$github_user = 'gabrielweb7';
-$repo_name = 'vulkengenharia.com.br';
+$repo_ssh = 'git@github.com:gabrielweb7/vulkengenharia.com.br.git';
 $branch = 'main';
 $target_dir = __DIR__;
 $temp_dir = $target_dir . '/.update-temp-' . time();
-
-// URL do repositório com token embutido
-$repo_url = "https://$github_token@github.com/$github_user/$repo_name.git";
 
 // Verificar se já é um repositório git
 exec('git rev-parse --git-dir 2>&1', $output, $code);
 $is_git = ($code === 0);
 
 if ($is_git) {
-    // Já é git, só atualizar via token
+    // Já é git, só atualizar via SSH
     $commands = [
-        'git fetch origin ' . $branch => 'Buscando alterações...',
+        'git fetch origin ' . $branch => 'Buscando alterações via SSH...',
         'git reset --hard origin/' . $branch => 'Aplicando atualizações...',
         'git clean -fd' => 'Limpando arquivos...',
         'git log -1 --oneline' => 'Versão atual:'
@@ -67,17 +44,18 @@ if ($is_git) {
         
         if ($code !== 0) {
             echo "[ERRO] Comando falhou\n";
-            if (strpos(implode("\n", $output), 'Authentication failed') !== false) {
-                echo "\n⚠ Token inválido ou expirado!\n";
-                echo "Gere um novo token em: GitHub > Settings > Developer settings > Tokens\n";
+            if (strpos(implode("\n", $output), 'Permission denied') !== false) {
+                echo "\n⚠ SSH não configurado! Verifique:\n";
+                echo "1. Chave SSH adicionada no GitHub Deploy keys?\n";
+                echo "2. ssh -T git@github.com funcionou?\n";
             }
         }
         
         echo "\n";
     }
 } else {
-    // Primeira execução - clonar via token
-    echo "Primeira execução - clonando repositório...\n";
+    // Primeira execução - clonar via SSH
+    echo "Primeira execução - clonando via SSH...\n";
     echo str_repeat('-', 40) . "\n";
     
     // Criar diretório temporário
@@ -86,24 +64,23 @@ if ($is_git) {
         exit;
     }
     
-    // Clonar com token na URL
-    $clone_cmd = "git clone --depth 1 --branch $branch " . escapeshellarg($repo_url) . " " . escapeshellarg($temp_dir) . " 2>&1";
+    // Clonar via SSH
+    $clone_cmd = "git clone --depth 1 --branch $branch " . escapeshellarg($repo_ssh) . " " . escapeshellarg($temp_dir) . " 2>&1";
     exec($clone_cmd, $output, $code);
     
     foreach ($output as $line) {
-        // Esconder o token no output (segurança)
-        $line = str_replace($github_token, '***TOKEN***', $line);
         echo $line . "\n";
     }
     
     if ($code !== 0) {
-        echo "\n✗ Erro ao clonar\n";
-        if (strpos(implode("\n", $output), 'Authentication failed') !== false ||
-            strpos(implode("\n", $output), '403') !== false) {
-            echo "\n⚠ Token inválido! Verifique:\n";
-            echo "1. O token está correto no código?\n";
-            echo "2. O token tem permissão 'repo'?\n";
-            echo "3. O token não expirou?\n";
+        echo "\n✗ Erro ao clonar via SSH\n";
+        if (strpos(implode("\n", $output), 'Permission denied') !== false ||
+            strpos(implode("\n", $output), 'Could not resolve') !== false) {
+            echo "\n⚠ SSH não configurado! Siga:\n";
+            echo "1. ssh-keygen -t ed25519 -C 'deploy@vulk'\n";
+            echo "2. cat ~/.ssh/id_ed25519.pub\n";
+            echo "3. Adicione a chave em GitHub > Settings > Deploy keys\n";
+            echo "4. ssh -T git@github.com\n";
         }
         // Limpar temp
         exec('rm -rf ' . escapeshellarg($temp_dir));
