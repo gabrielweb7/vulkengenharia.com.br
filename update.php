@@ -17,16 +17,18 @@ $branch = 'main';
 $target_dir = __DIR__;
 $temp_dir = $target_dir . '/.update-temp-' . time();
 
-// Verificar se já é um repositório git
-exec('git rev-parse --git-dir 2>&1', $output, $code);
+// Verificar se já é um repositório git (no diretório correto)
+exec('cd ' . escapeshellarg($target_dir) . ' && git rev-parse --git-dir 2>&1', $output, $code);
 $is_git = ($code === 0);
 
 if ($is_git) {
     // Já é git, só atualizar via SSH
+    echo "Repositório encontrado em: $target_dir\n\n";
+    
     $commands = [
         'git fetch origin ' . $branch => 'Buscando alterações via SSH...',
         'git reset --hard origin/' . $branch => 'Aplicando atualizações...',
-        'git clean -fd' => 'Limpando arquivos...',
+        'git clean -fd' => 'Limpando arquivos locais...',
         'git log -1 --oneline' => 'Versão atual:'
     ];
     
@@ -36,14 +38,15 @@ if ($is_git) {
         
         $output = [];
         $code = 0;
-        exec($cmd . ' 2>&1', $output, $code);
+        // SEMPRE executar do diretório target
+        exec('cd ' . escapeshellarg($target_dir) . ' && ' . $cmd . ' 2>&1', $output, $code);
         
         foreach ($output as $line) {
             echo $line . "\n";
         }
         
         if ($code !== 0) {
-            echo "[ERRO] Comando falhou\n";
+            echo "[ERRO] Comando falhou (code: $code)\n";
             if (strpos(implode("\n", $output), 'Permission denied') !== false) {
                 echo "\n⚠ SSH não configurado! Verifique:\n";
                 echo "1. Chave SSH adicionada no GitHub Deploy keys?\n";
@@ -52,6 +55,19 @@ if ($is_git) {
         }
         
         echo "\n";
+    }
+    
+    // Criar/atualizar arquivo de versão
+    $version_output = [];
+    exec('cd ' . escapeshellarg($target_dir) . ' && git log -1 --format="%h %s" --date=short 2>&1', $version_output);
+    if (!empty($version_output) && !empty($version_output[0]) && !strpos($version_output[0], 'fatal')) {
+        $version = $version_output[0];
+        file_put_contents($target_dir . '/version.json', json_encode([
+            'commit' => $version,
+            'date' => date('Y-m-d H:i:s'),
+            'branch' => $branch
+        ], JSON_PRETTY_PRINT));
+        echo "✓ version.json atualizado: $version\n";
     }
 } else {
     // Primeira execução - clonar via SSH
