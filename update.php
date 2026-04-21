@@ -81,7 +81,8 @@ if ($is_git) {
     $moved = 0;
     
     foreach ($files as $file) {
-        if ($file === '.' || $file === '..' || $file === '.git') {
+        // Preservar update.php atual (não sobrescrever)
+        if ($file === '.' || $file === '..' || $file === '.git' || $file === 'update.php') {
             continue;
         }
         
@@ -104,6 +105,7 @@ if ($is_git) {
     }
     
     echo "✓ $moved arquivos movidos\n";
+    echo "ℹ update.php preservado (não alterado)\n";
     
     // Mover também a pasta .git
     if (rename($temp_dir . '/.git', $target_dir . '/.git')) {
