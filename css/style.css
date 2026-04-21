@@ -3,6 +3,10 @@
    Paleta baseada na logo: Laranja #FF6B00, Azul #1A237E, Cinza #2C3E50
    ============================================ */
 
+html {
+    scroll-behavior: smooth;
+}
+
 :root {
     /* Cores principais da Vulk - Tom escuro moderno */
     --color-primary: #FF8C42;
