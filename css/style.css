@@ -1208,6 +1208,18 @@ button {
     font-size: 0.95rem;
 }
 
+.footer__version {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 3px 10px;
+    background: rgba(255, 140, 66, 0.2);
+    border: 1px solid rgba(255, 140, 66, 0.3);
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-family: 'Courier New', monospace;
+    color: var(--color-primary);
+}
+
 /* ============================================
    ANIMATIONS
    ============================================ */
