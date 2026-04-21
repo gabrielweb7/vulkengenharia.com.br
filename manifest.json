@@ -1,0 +1,21 @@
+{
+  "name": "Vulk Engenharia",
+  "short_name": "Vulk",
+  "description": "Soluções em Engenharia e Segurança do Trabalho - Laudos NR-13, NR-12, PPCI, PMOC",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f13",
+  "theme_color": "#FF8C42",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "engineering", "productivity"],
+  "lang": "pt-BR",
+  "dir": "ltr"
+}
