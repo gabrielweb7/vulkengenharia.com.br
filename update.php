@@ -6,18 +6,20 @@
  * Requer configuração de cron job ou webhook do GitHub.
  */
 
-// Configuração de segurança - altere para uma senha forte
-$deploy_secret = 'vulk2025deploy'; // MUDE ISSO!
+// Configuração: Acesso livre (sem autenticação)
+// Aviso: Use apenas em ambiente de desenvolvimento ou com proteção de IP
+$restrict_ip = false; // Defina como true para restringir por IP
+$allowed_ips = ['127.0.0.1', '::1']; // IPs permitidos (localhost)
 
-// Verificação de segredo (via GET ou POST)
-$provided_secret = $_GET['secret'] ?? $_POST['secret'] ?? '';
-
-if ($provided_secret !== $deploy_secret) {
-    http_response_code(403);
-    die(json_encode([
-        'status' => 'error',
-        'message' => 'Acesso negado. Secret inválido.'
-    ]));
+if ($restrict_ip) {
+    $client_ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+    if (!in_array($client_ip, $allowed_ips)) {
+        http_response_code(403);
+        die(json_encode([
+            'status' => 'error',
+            'message' => 'Acesso negado. IP não autorizado: ' . $client_ip
+        ]));
+    }
 }
 
 // Configurações do repositório
