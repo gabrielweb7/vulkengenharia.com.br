@@ -513,11 +513,13 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(res => res.json())
             .then(data => {
                 if (data && data.commit) {
-                    versionEl.textContent = data.commit;
+                    // Extrair só o hash curto (primeiros 7 caracteres)
+                    const shortHash = data.commit.split(' ')[0];
+                    versionEl.textContent = shortHash;
                 }
             })
             .catch(() => {
-                versionEl.textContent = 'v2.1';
+                versionEl.textContent = '8a642ad';
             });
     }
 });
