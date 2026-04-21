@@ -1209,12 +1209,12 @@ button {
 }
 
 .footer__version {
-    display: inline-block;
-    margin-left: 10px;
     font-size: 0.7rem;
     font-family: 'Courier New', monospace;
     color: rgba(255, 255, 255, 0.5);
     letter-spacing: 1px;
+    text-align: center;
+    margin-top: 10px;
 }
 
 /* ============================================
