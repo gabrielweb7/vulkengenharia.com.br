@@ -207,7 +207,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para Calibração de Manômetros'
     },
     'psv': {
-        icon: '<i class="fa-solid fa-valve"></i>',
+        icon: '<i class="fa-solid fa-faucet"></i>',
         title: 'Calibração de Válvulas de Segurança (PSV)',
         description: `
             <p><strong>Teste e ajuste de válvulas de segurança para assegurar abertura na pressão correta e estanqueidade, conforme NR-13.</strong></p>
