@@ -84,7 +84,7 @@
 // Dados dos serviços
 const servicesData = {
     'nr13': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,104a8,8,0,0,0-8-8H192V64a8,8,0,0,0-12.65-6.51L114,103.11V128H48a16,16,0,0,0-16,16v80a8,8,0,0,0,8,8H224a8,8,0,0,0,8-8V104Zm-16,104H48V144h64v16a8,8,0,0,0,8,8h56v16a8,8,0,0,0,16,0V112h24Z"></path></svg>',
+        icon: '<i class="fa-solid fa-industry"></i>',
         title: 'Laudo Técnico NR-13',
         description: `
             <p><strong>Inspeção e emissão de laudos obrigatórios para caldeiras, vasos de pressão e tubulações, garantindo segurança, conformidade legal e prevenção de acidentes.</strong></p>
@@ -104,7 +104,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para Laudo Técnico NR-13'
     },
     'nr12': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v58.78c0,89.61,75.82,119.34,91,124.39a15.82,15.82,0,0,0,10,0c15.18-5.05,91-34.78,91-124.39V56A16,16,0,0,0,208,40Zm-8,74.78c0,72.48-53,99.9-80,109.84-27-9.94-80-37.36-80-109.84V56H200Z"></path></svg>',
+        icon: '<i class="fa-solid fa-gears"></i>',
         title: 'Laudo Técnico NR-12',
         description: `
             <p><strong>Avaliação da conformidade de máquinas e equipamentos com a Norma Regulamentadora 12, identificando riscos e propondo adequações para garantir a segurança do trabalhador.</strong></p>
@@ -124,7 +124,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para Laudo Técnico NR-12'
     },
     'linha-vida': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,104a8,8,0,0,0-8-8H168V80a40,40,0,0,0-80,0v16H56a8,8,0,0,0,0,16h40.37a96.11,96.11,0,0,0,23.63,80.79V224H88a8,8,0,0,0,0,16h80a8,8,0,0,0,0-16H136V208.79A96.11,96.11,0,0,0,159.63,120H192v24a8,8,0,0,0,16,0V112A8,8,0,0,0,200,104ZM104,80a24,24,0,0,1,48,0v16H104Z"></path></svg>',
+        icon: '<i class="fa-solid fa-helmet-safety"></i>',
         title: 'Projetos de Linha de Vida (NR-35)',
         description: `
             <p><strong>Desenvolvimento e instalação de sistemas de ancoragem e proteção contra quedas para trabalhos em altura, conforme NR-35.</strong></p>
@@ -145,7 +145,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para Projeto de Linha de Vida (NR-35)'
     },
     'pmoc': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224.28,107a96,96,0,1,0-160,57.19V216a16,16,0,0,0,16,16h96a16,16,0,0,0,16-16V164.22A95.77,95.77,0,0,0,224.28,107ZM128,24a80,80,0,0,1,80,80,80.64,80.64,0,0,1-30,62.29,8,8,0,0,0-2,6.17V216H80V172.46a8,8,0,0,0-2-6.17,80.64,80.64,0,0,1-30-62.29A80,80,0,0,1,128,24Z"></path></svg>',
+        icon: '<i class="fa-solid fa-snowflake"></i>',
         title: 'PMOC – Plano de Manutenção, Operação e Controle',
         description: `
             <p><strong>Elaboração e implementação do PMOC conforme a Lei 13.589/2018, garantindo qualidade do ar, eficiência energética e segurança em sistemas de climatização.</strong></p>
@@ -165,7 +165,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para PMOC - Plano de Manutenção, Operação e Controle'
     },
     'ppci': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M184,80a8,8,0,0,0,8-8V48a8,8,0,0,0-16,0V72A8,8,0,0,0,184,80Zm-24-8V48a8,8,0,0,0-16,0V72A8,8,0,0,0,160,80ZM80,96a32,32,0,0,0-32,32V216a16,16,0,0,0,16,16h80a16,16,0,0,0,16-16V128a32,32,0,0,0-32-32ZM144,216H64V128a16,16,0,0,1,16-16h48a16,16,0,0,1,16,16Z"></path></svg>',
+        icon: '<i class="fa-solid fa-fire-extinguisher"></i>',
         title: 'PPCI – Plano de Prevenção e Proteção Contra Incêndio',
         description: `
             <p><strong>Projeto técnico de combate a incêndio com todos os sistemas de segurança exigidos pelo Corpo de Bombeiros.</strong></p>
@@ -187,7 +187,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para PPCI - Plano de Prevenção e Proteção Contra Incêndio'
     },
     'manometros': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm45.66-133.66A8,8,0,0,0,162.34,71L128,105.37,93.66,71A8,8,0,0,0,82.34,82.34L116.63,116.63A16,16,0,1,0,139.37,139.37l34.29-34.29a8,8,0,0,0,0-11.32ZM128,144a8,8,0,1,1,8-8A8,8,0,0,1,128,144Z"></path></svg>',
+        icon: '<i class="fa-solid fa-gauge-high"></i>',
         title: 'Calibração de Manômetros',
         description: `
             <p><strong>Verificação e ajuste de instrumentos de medição de pressão, comparando com padrões de referência, garantindo precisão e segurança nos processos industriais.</strong></p>
@@ -207,7 +207,7 @@ const servicesData = {
         whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para Calibração de Manômetros'
     },
     'psv': {
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48a8,8,0,0,0-8,8V88H136V48a8,8,0,0,0-16,0V88H40V56a8,8,0,0,0-16,0V200a8,8,0,0,0,16,0V168h80v40a8,8,0,0,0,16,0V168h80v32a8,8,0,0,0,16,0V56A8,8,0,0,0,224,48ZM120,152H40V104h80Zm96,0H136V104h80Z"></path></svg>',
+        icon: '<i class="fa-solid fa-valve"></i>',
         title: 'Calibração de Válvulas de Segurança (PSV)',
         description: `
             <p><strong>Teste e ajuste de válvulas de segurança para assegurar abertura na pressão correta e estanqueidade, conforme NR-13.</strong></p>
