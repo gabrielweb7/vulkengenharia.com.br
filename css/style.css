@@ -651,17 +651,17 @@ button {
 .service__icon svg {
     width: 72px;
     height: 72px;
-    filter: drop-shadow(0 0 8px rgba(255, 140, 66, 0.15));
-    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 4px rgba(255, 140, 66, 0.1));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .service__card:hover .service__icon {
     color: var(--color-primary);
-    transform: scale(1.1) translateY(-5px);
+    transform: scale(1.08);
 }
 
 .service__card:hover .service__icon svg {
-    filter: drop-shadow(0 0 12px rgba(255, 140, 66, 0.4));
+    filter: drop-shadow(0 0 10px rgba(255, 140, 66, 0.3));
 }
 
 .service__title {
