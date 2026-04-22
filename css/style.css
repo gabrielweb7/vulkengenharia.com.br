@@ -619,8 +619,8 @@ button {
 }
 
 .service__card:hover {
-    transform: translateY(-15px) scale(1.02);
-    box-shadow: 0 20px 60px rgba(255, 140, 66, 0.2);
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 16px 48px rgba(255, 140, 66, 0.18);
     border-color: rgba(255, 140, 66, 0.4);
 }
 
@@ -662,6 +662,16 @@ button {
 
 .service__card:hover .service__icon i {
     filter: drop-shadow(0 0 14px rgba(255, 140, 66, 0.45));
+}
+
+/* 7th service card — center when alone on last row at 3-col layout */
+@media (min-width: 960px) {
+    .services__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .service__card--last:nth-child(7) {
+        grid-column: 2;
+    }
 }
 
 .service__title {
@@ -793,26 +803,23 @@ button {
 }
 
 .contact__icon {
-    font-size: 4rem;
+    font-size: 3.5rem;
     margin-bottom: 20px;
-    -webkit-filter: grayscale(0.3);
-    filter: grayscale(0.3);
-    -webkit-transition: var(--transition);
-    -o-transition: var(--transition);
+    color: var(--color-primary);
+    filter: drop-shadow(0 0 8px rgba(255, 140, 66, 0.2));
     transition: var(--transition);
     position: relative;
     z-index: 10;
-    display: block;
-    text-align: center;
-    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
+    line-height: 1;
 }
 
 .contact__card:hover .contact__icon {
-    -webkit-filter: grayscale(0);
-    filter: grayscale(0);
-    -webkit-transform: scale(1.1);
-    -ms-transform: scale(1.1);
+    color: var(--color-primary-dark);
+    filter: drop-shadow(0 0 16px rgba(255, 140, 66, 0.5));
     transform: scale(1.1);
 }
 
@@ -897,33 +904,21 @@ button {
 
 .modal__content {
     position: relative;
-    background: -webkit-gradient(linear, left top, right bottom, from(#1a1a1f), to(#0f0f13));
-    background: -o-linear-gradient(top left, #1a1a1f 0%, #0f0f13 100%);
     background: linear-gradient(135deg, #1a1a1f 0%, #0f0f13 100%);
     border: 2px solid rgba(255, 140, 66, 0.3);
     border-radius: 25px;
     max-width: 700px;
     width: 95%;
-    height: 95vh;
-    max-height: 95vh;
-    display: -webkit-box;
-    display: -ms-flexbox;
+    height: auto;
+    max-height: min(88vh, 780px);
     display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-    -ms-flex-direction: column;
     flex-direction: column;
     overflow: hidden;
-    -webkit-box-shadow: 
-        0 25px 100px rgba(0, 0, 0, 0.9),
-        0 0 60px rgba(255, 140, 66, 0.2),
-        inset 0 1px 0 rgba(255, 140, 66, 0.1);
     box-shadow: 
         0 25px 100px rgba(0, 0, 0, 0.9),
         0 0 60px rgba(255, 140, 66, 0.2),
         inset 0 1px 0 rgba(255, 140, 66, 0.1);
-    -webkit-animation: modalSlideIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-    animation: modalSlideIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    animation: modalSlideIn 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
     z-index: 2;
 }
 
@@ -993,22 +988,8 @@ button {
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
-    -webkit-box-flex: 1;
-    -ms-flex: 1;
     flex: 1;
     position: relative;
-    -webkit-mask-image: linear-gradient(to bottom, 
-        transparent 0%,
-        black 60px,
-        black calc(100% - 60px),
-        transparent 100%
-    );
-    mask-image: linear-gradient(to bottom, 
-        transparent 0%,
-        black 60px,
-        black calc(100% - 60px),
-        transparent 100%
-    );
 }
 
 /* Scrollbar customizada para o modal */
@@ -1051,20 +1032,33 @@ button {
 }
 
 .modal__icon {
-    font-size: 5rem;
+    font-size: 4.5rem;
     text-align: center;
-    margin-bottom: 25px;
-    filter: drop-shadow(0 4px 20px rgba(255, 140, 66, 0.4));
-    animation: iconPulse 2s ease-in-out infinite;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    line-height: 1;
+    filter: drop-shadow(0 4px 20px rgba(255, 140, 66, 0.35));
+    animation: iconEntrance 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes iconEntrance {
+    from {
+        transform: scale(0.4) rotate(-10deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
 }
 
 @keyframes iconPulse {
-    0%, 100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.05);
-    }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
 }
 
 .modal__title {
@@ -1216,7 +1210,7 @@ button {
 }
 
 .footer__logo {
-    height: 155px;
+    height: 85px;
     width: auto;
 }
 
@@ -1436,6 +1430,10 @@ button {
     }
     
     .service__icon {
+        margin-bottom: 22px;
+    }
+    
+    .service__icon i {
         font-size: 3rem;
     }
     
@@ -1456,18 +1454,8 @@ button {
     }
     
     .contact__icon {
-        width: 100%;
         font-size: 3rem;
-        margin: 0 auto 15px;
-        display: -webkit-box;
-        display: -ms-flexbox;
-        display: flex;
-        -webkit-box-pack: center;
-        -ms-flex-pack: center;
-        justify-content: center;
-        -webkit-box-align: center;
-        -ms-flex-align: center;
-        align-items: center;
+        margin-bottom: 15px;
     }
     
     .contact__method {
@@ -1963,5 +1951,128 @@ button {
         height: 40px;
         bottom: 16px;
         left: 16px;
+    }
+}
+
+/* ============================================
+   ACESSIBILIDADE E COMPATIBILIDADE
+   ============================================ */
+
+/* Reduced Motion — respeita preferência do sistema operacional */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .hero__slide {
+        transition: none !important;
+    }
+}
+
+/* Focus Visible — acessibilidade por teclado */
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Remove outline for mouse users */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Touch targets mínimos — WCAG 2.5.5 (44x44px) */
+.service__button,
+.contact__button,
+.modal__close,
+.modal__whatsapp,
+.hero__button,
+.back-to-top,
+.whatsapp-float {
+    min-height: 44px;
+    touch-action: manipulation;
+}
+
+/* High Contrast Mode (Windows) */
+@media (forced-colors: active) {
+    .service__card,
+    .contact__card,
+    .modal__content {
+        border: 2px solid ButtonText;
+    }
+
+    .service__icon,
+    .contact__icon,
+    .modal__icon {
+        forced-color-adjust: none;
+        color: Highlight;
+    }
+
+    .hero__button,
+    .service__button,
+    .contact__button,
+    .modal__whatsapp {
+        border: 2px solid ButtonText;
+    }
+}
+
+/* Print — layout limpo para impressão */
+@media print {
+    .preloader,
+    .hero__scroll,
+    .whatsapp-float,
+    .back-to-top,
+    .scroll-progress,
+    .modal {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .service__card,
+    .contact__card {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+}
+
+/* Firefox — ajuste de scrollbar global */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) rgba(26, 26, 31, 0.5);
+}
+
+/* Modal mobile — centraliza alinhamento vertical */
+@media (max-width: 768px) {
+    .modal__icon {
+        font-size: 3.8rem;
+    }
+
+    .modal__body {
+        padding: 50px 30px 30px;
+    }
+}
+
+@media (max-width: 479px) {
+    .modal__icon {
+        font-size: 3.2rem;
+        margin-bottom: 16px;
+    }
+
+    .service__icon i {
+        font-size: 2.8rem;
+    }
+
+    .contact__icon {
+        font-size: 2.8rem;
     }
 }

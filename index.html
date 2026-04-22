@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#FF8C42">
     
     <!-- SEO Meta Tags -->
@@ -51,6 +53,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -274,7 +277,7 @@
                 </div>
 
                 <!-- Service 7 - Calibração PSV -->
-                <div class="service__card" data-aos="zoom-in" data-aos-delay="400" data-service="psv">
+                <div class="service__card service__card--last" data-aos="zoom-in" data-aos-delay="400" data-service="psv">
                     <div class="service__icon">
                         <i class="fa-solid fa-faucet"></i>
                     </div>
@@ -299,7 +302,9 @@
             <div class="contact__grid">
                 <!-- WhatsApp -->
                 <div class="contact__card" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="contact__icon">💬</div>
+                    <div class="contact__icon">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    </div>
                     <h3 class="contact__method">WhatsApp</h3>
                     <p class="contact__info">+55 67 98424-0071</p>
                     <button class="contact__button" onclick="openWhatsApp('geral')">
@@ -309,7 +314,9 @@
 
                 <!-- Email -->
                 <div class="contact__card" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="contact__icon">📧</div>
+                    <div class="contact__icon">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    </div>
                     <h3 class="contact__method">E-mail</h3>
                     <p class="contact__info">marcus@vulkengenharia.com.br</p>
                     <a href="mailto:marcus@vulkengenharia.com.br" class="contact__button">
