@@ -208,7 +208,7 @@ const servicesData = {
     },
     'psv': {
         icon: '<i class="fa-solid fa-faucet"></i>',
-        title: 'Calibração de Válvulas de Segurança (PSV)',
+        title: 'Calibração de válvulas de segurança',
         description: `
             <p><strong>Teste e ajuste de válvulas de segurança para assegurar abertura na pressão correta e estanqueidade, conforme NR-13.</strong></p>
             
@@ -226,7 +226,7 @@ const servicesData = {
             
             <p>Fundamental para a segurança de equipamentos pressurizados. Evita acidentes graves e garante conformidade com a legislação vigente.</p>
         `,
-        whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para Calibração de Válvulas de Segurança (PSV)'
+        whatsappMessage: 'Olá! Gostaria de solicitar um orçamento para Calibração de válvulas de segurança'
     }
 };
 
